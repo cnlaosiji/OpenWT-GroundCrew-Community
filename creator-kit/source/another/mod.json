@@ -1,0 +1,11 @@
+{
+  "apiVersion": 2,
+  "id": "sample.another",
+  "name": "可替换名称",
+  "version": "1.2.3",
+  "description": "仅展示，不改变游戏内容。",
+  "defaultEnabled": false,
+  "provides": [],
+  "patches": [],
+  "dependencies": []
+}

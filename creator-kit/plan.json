@@ -1,0 +1,22 @@
+{
+  "repository": "your-account/your-mods",
+  "mods": [
+    {
+      "zip": "packages/hello.zip",
+      "author": "松山猫",
+      "authorUrl": "https://space.bilibili.com/45818767",
+      "buildId": "2.63.0.32-9501ac2dfa2269b3",
+      "tags": ["示例", "原生"],
+      "mirrors": []
+    },
+    {
+      "zip": "packages/another.zip",
+      "author": "示例作者",
+      "name": "第二个示例",
+      "description": "用于演示同仓库中的另一个 Mod。",
+      "buildId": "2.63.0.32-9501ac2dfa2269b3",
+      "tags": [],
+      "mirrors": [{"provider":"网盘示例","url":"https://example.com/share/replace-me"}]
+    }
+  ]
+}

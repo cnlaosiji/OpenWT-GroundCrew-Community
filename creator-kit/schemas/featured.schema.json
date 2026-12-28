@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "地勤站社区精选 featured.json",
+  "description": "项目按 items 数组顺序展示。精选不授予签名、安装或更新权限。",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1
+    },
+    "product": {
+      "type": "string",
+      "const": "OpenWT-GroundCrew-Community"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pick"
+      },
+      "minItems": 0,
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "product",
+    "revision",
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pick": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/(?!\\.{1,2}/?(?![\\s\\S]))(?![a-zA-Z0-9_.-]*\\.[gG][iI][tT]/?(?![\\s\\S]))[a-zA-Z0-9_.-]{1,100}(?![\\s\\S])",
+          "not": {
+            "pattern": "^[cC][nN][lL][aA][oO][sS][iI][jJ][iI]/[oO][pP][eE][nN][wW][tT]-[gG][rR][oO][uU][nN][dD][cC][rR][eE][wW]-[cC][oO][mM][mM][uU][nN][iI][tT][yY](?![\\s\\S])"
+          }
+        },
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^(?!(?:core|con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\\.|(?![\\s\\S])))[a-z][a-z0-9_]*(?:\\.[a-z0-9_]+)*(?![\\s\\S])"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069])(?=[\\s\\S]*\\S)"
+        }
+      },
+      "required": [
+        "repository",
+        "id",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+

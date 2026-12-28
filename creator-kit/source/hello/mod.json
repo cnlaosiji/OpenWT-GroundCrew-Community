@@ -1,0 +1,11 @@
+{
+  "apiVersion": 2,
+  "id": "sample.hello",
+  "name": "第一个示例",
+  "version": "1.0.0",
+  "description": "仅展示，不改变游戏内容。",
+  "defaultEnabled": false,
+  "provides": [],
+  "patches": [],
+  "dependencies": []
+}

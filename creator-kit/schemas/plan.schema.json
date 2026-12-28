@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "地勤站作者发布计划 plan.json",
+  "description": "每个 Mod 一项。ID、版本和 API 从 ZIP 根目录的 mod.json 读取。",
+  "type": "object",
+  "properties": {
+    "repository": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/(?!\\.{1,2}/?(?![\\s\\S]))(?![a-zA-Z0-9_.-]*\\.[gG][iI][tT]/?(?![\\s\\S]))[a-zA-Z0-9_.-]{1,100}(?![\\s\\S])"
+        },
+        {
+          "type": "string",
+          "minLength": 22,
+          "maxLength": 160,
+          "pattern": "^https://github\\.com/[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/(?!\\.{1,2}/?(?![\\s\\S]))(?![a-zA-Z0-9_.-]*\\.[gG][iI][tT]/?(?![\\s\\S]))[a-zA-Z0-9_.-]{1,100}/?(?![\\s\\S])"
+        }
+      ]
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "repository",
+    "mods"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "properties": {
+        "zip": {
+          "$ref": "#/$defs/packagePath"
+        },
+        "adapter": {
+          "$ref": "#/$defs/packagePath",
+          "description": "仅 wop.fc 必须填写，与主包配套。"
+        },
+        "author": {
+          "$ref": "#/$defs/author"
+        },
+        "authorUrl": {
+          "$ref": "#/$defs/externalUrl"
+        },
+        "buildId": {
+          "$ref": "#/$defs/buildId"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "mirrors": {
+          "$ref": "#/$defs/mirrors"
+        }
+      },
+      "required": [
+        "zip",
+        "author",
+        "buildId"
+      ],
+      "additionalProperties": false
+    },
+    "packagePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![/\\\\])(?=[\\s\\S]*\\S)[^:\\u0000-\\u001F\\u007F-\\u009F]+(?![\\s\\S])",
+      "description": "相对于 plan.json 的本地 ZIP 路径。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F])(?=[\\s\\S]*\\S)"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F])(?=[\\s\\S]*\\S)"
+    },
+    "buildId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F])(?=[\\s\\S]*\\S)"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000,
+      "not": {
+        "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F])(?=[\\s\\S]*\\S)"
+      },
+      "minItems": 0,
+      "maxItems": 12,
+      "uniqueItems": true
+    },
+    "mirrors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^(?![\\s\\S]*[\\u0000-\\u001F\\u007F-\\u009F])(?=[\\s\\S]*\\S)"
+          },
+          "url": {
+            "$ref": "#/$defs/externalUrl"
+          }
+        },
+        "required": [
+          "provider",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "externalUrl": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "^[hH][tT][tT][pP][sS]://(?![lL][oO][cC][aA][lL][hH][oO][sS][tT]\\.)(?![^/?#:]*\\.[hH][oO][mM][eE]\\.[aA][rR][pP][aA]\\.?(?:[:/?#]|$))(?:[A-Za-z0-9\\u00A0-\\uFFFF](?:[A-Za-z0-9\\u00A0-\\uFFFF-]{0,61}[A-Za-z0-9\\u00A0-\\uFFFF])?\\.)+(?!(?:[lL][oO][cC][aA][lL][hH][oO][sS][tT]|[lL][oO][cC][aA][lL]|[iI][nN][tT][eE][rR][nN][aA][lL]|[lL][aA][nN]|[hH][oO][mM][eE]|[lL][oO][cC][aA][lL][dD][oO][mM][aA][iI][nN]|[tT][eE][sS][tT]|[eE][xX][aA][mM][pP][lL][eE]|[iI][nN][vV][aA][lL][iI][dD]|[oO][nN][iI][oO][nN])\\.?(?:[:/?#]|$))(?:[a-zA-Z\\u00A0-\\uFFFF]{2,63}|[xX][nN]--[a-zA-Z0-9-]+)\\.?(?::443)?(?:[/?#][\\s\\S]*)?(?![\\s\\S])",
+      "not": {
+        "pattern": "[\\\\\\s\\u0000-\\u001F\\u007F-\\u009F\\u061C\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]|%(?:[01][a-fA-F0-9]|7[fF]|5[cC]|[dD]8%9[cC]|[eE]2%80%(?:8[eEfF]|[aA][a-eA-E])|[eE]2%81%[aA][6-9])"
+      },
+      "description": "公开 HTTPS 域名，仅默认端口。允许查询参数和锚点。还需由工具及启动器解析和校验。"
+    }
+  }
+}
+
