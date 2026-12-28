@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "product": "OpenWT-GroundCrew-Community",
+  "revision": 1,
+  "items": [
+    {
+      "repository": "cnlaosiji/OpenWT-MyMods",
+      "id": "wop.fc",
+      "reason": "想让陆战 AI 更像真人玩家，可以试试这套针对观察、遮挡判断和行进间射击的调整。"
+    }
+  ]
+}
